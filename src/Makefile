@@ -1,4 +1,4 @@
-lcaaalc: Main.o Parser.o Scanner.o AST.o Token.o Calculator.o
+lcaaalc: Main.o Parser.o Scanner.o AST.o Token.o Calculator.o VM.o
 	g++ -o $@ $^
 
 Main.o: Parser.cpp AST.cpp Parser.h AST.h Exceptions.h
@@ -7,11 +7,13 @@ Parser.o: Parser.cpp Scanner.cpp Token.cpp AST.cpp Parser.h Scanner.h Token.h AS
 
 Scanner.o: Scanner.cpp Token.cpp Scanner.h Token.h Exceptions.h
 
-AST.o: AST.cpp AST.h Exceptions.h
+AST.o: AST.cpp AST.h Exceptions.h Bytecode.h
 
 Token.o: Token.cpp Token.h
 
-Calculator.o: Calculator.cpp Calculator.h
+Calculator.o: Calculator.cpp Calculator.h VM.h Bytecode.h
+
+VM.o: VM.cpp VM.h Calculator.h Bytecode.h
 
 clean:
 	rm -f *.o *.exe* *~ \#* lcaaalc

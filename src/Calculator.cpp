@@ -1,4 +1,5 @@
 #include "Calculator.h"
+#include "VM.h"
 
 using namespace std;
 
@@ -17,6 +18,13 @@ Calculator* Calculator::getInstance(){
   return instance;
 }
 
-bool& Calculator::operator[](const string& idname){
-  return idvalues[idname];
+void Calculator::assignVariable(const string& idname, const vector<Instruction>& code) {
+  idvalues[idname] = code;
+}
+
+bool Calculator::evaluateVariable(const string& idname, int depth) {
+  if (idvalues.find(idname) == idvalues.end()) {
+    return false; // Default for undefined variables
+  }
+  return VM::execute(idvalues[idname], depth);
 }
