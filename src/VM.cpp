@@ -9,7 +9,7 @@ using namespace std;
 bool VM::execute(const vector<Instruction>& code, int depth) {
     if (depth > MAX_DEPTH) {
         cerr << "Error: Maximum recursion depth exceeded" << endl;
-        throw Exception(); // Using generic Exception from Exceptions.h
+        throw RECURSION_LIMIT_EXCEEDED;
     }
 
     stack<bool> s;
